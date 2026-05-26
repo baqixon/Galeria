@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Galeria.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Background="#00796B"
+            x:Name="ApkBackground"
+            Padding="30,0"
+            Spacing="25">
+            
+            <Label
+                Background="#004C40"
+                TextColor="White"
+                Text="Galeria"
+                HorizontalOptions="Center"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+            
+            <Image
+                x:Name="kotki"
+                Source="kot1.jpg" 
+                HorizontalOptions="Fill"
+                SemanticProperties.Description="obraz kotka" />
+            
+
+            <HorizontalStackLayout>
+
+
+                <Button
+                    Background="#004C40"                      
+                     x:Name="PrevButton"
+                        Text="Prev" 
+                        SemanticProperties.Hint="naciśnięcie sprawia że obraz zmienia się na wcześniejszy"
+                     Clicked="OnPrevClicked"
+                        HorizontalOptions="Start" />
+                <Button                    
+                    Background="#004C40"
+                     x:Name="NextButton"
+                        Text="Next" 
+                        SemanticProperties.Hint="naciśnięcie sprawia że obraz zmienia się na następny"
+                     Clicked="OnNextClicked"
+                        HorizontalOptions="End" />
+
+            </HorizontalStackLayout>
+            
+            
+            <HorizontalStackLayout>
+                <Label Text="Który obraz wyświetlić?"></Label>
+                
+                <Entry x:Name="wpisywacz" Text="1" Completed="Entry_Completed" ></Entry>
+            </HorizontalStackLayout>
+            
+            
+            <HorizontalStackLayout>
+                
+                <Label Text="Tło niebieskie?"></Label>
+
+                <Switch HorizontalOptions="End"         
+                x:Name="colorSwitch"
+                IsToggled="False"
+                Toggled="BackgroundChange">
+                </Switch>
+                
+            </HorizontalStackLayout>
+
+            <Label Background="#004C40" Text="Autor: Gabriel Szłoda"></Label>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
